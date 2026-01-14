@@ -1,3 +1,9 @@
-from django.shortcuts import render
+from django.shortcuts import render, HttpResponse
+from rest_framework import viewsets
+from .models import Event
+from .serializers import EventSerializer
 
-# Create your views here.
+# REST API Views
+class EventViewSet(viewsets.ModelViewSet):
+    queryset = Prompt.objects.all()
+    serializer_class = EventSerializer
