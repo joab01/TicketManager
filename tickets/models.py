@@ -86,4 +86,51 @@ class Ticket(models.Model):
     def __str__(self):
         return f"{self.ticket_type} - {self.event.name}"
     
+class BoughtTicket(models.Model):
+    id = models.UUIDField(
+        primary_key=True,
+        default=uuid4,
+        editable=False
+    )
     
+    ticket = models.ForeignKey(
+        Ticket,
+        on_delete=models.CASCADE,
+        related_name='purchases'
+    )
+    
+    first_name = models.CharField(
+        max_length=50
+    )
+    
+    last_name = models.CharField(
+        max_length=50
+    )
+    
+    quantity = models.PositiveIntegerField(
+        null=False,
+        blank=False,
+        default=1
+    )
+    
+    bought_at = models.DateTimeField(
+        auto_now_add=True
+    )
+    
+    def clean(self):
+        # Checks the maximum quantity of tickets is not exceeded
+        if self.ticket.max_quantity is not None:
+            total_sold = sum(p.quantity for p in self.ticket.purchases.all())
+            if total_sold + self.quantity > self.ticket.max_quantity:
+                raise ValidationError(
+                    f"Cannot buy {self.quantity} tickets. Only {self.ticket.max_quantity - total_sold} left."
+                )
+                
+    def save(self, *args, **kwargs):
+        self.clean()
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return f"{self.first_name} - {self.ticket.ticket_type} - {self.ticket.event.name}"
+
+
