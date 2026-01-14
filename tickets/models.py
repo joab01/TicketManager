@@ -44,6 +44,12 @@ class Event(models.Model):
     
     
 class Ticket(models.Model):
+    id = models.UUIDField(
+        primary_key=True,
+        default=uuid4,
+        editable=False
+    )
+    
     event = models.ForeignKey(
         Event, 
         on_delete=models.CASCADE, 
