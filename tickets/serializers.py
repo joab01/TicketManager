@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Event
+from .models import Event, Ticket
 
 class EventSerializer(serializers.ModelSerializer):
     class Meta:
@@ -10,4 +10,15 @@ class EventSerializer(serializers.ModelSerializer):
             "name",
             "date",
             "location",
+        ]
+        
+
+class TicketSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Ticket
+        fields = [
+            "event",
+            "ticket_type",
+            "price",
+            "max_quantity",
         ]

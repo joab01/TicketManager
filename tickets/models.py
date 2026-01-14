@@ -77,7 +77,7 @@ class Ticket(models.Model):
         help_text="Leave blank for unlimited tickets"
     )
 
-
     def __str__(self):
         return f"{self.ticket_type} - {self.event.name}"
+    
     
