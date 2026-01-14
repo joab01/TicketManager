@@ -42,6 +42,9 @@ INSTALLED_APPS = [
     'allauth',
     'allauth.account',
     
+    #Project Apps
+    'tickets'
+    
 ]
 
 MIDDLEWARE = [
