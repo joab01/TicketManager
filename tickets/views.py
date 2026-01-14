@@ -5,5 +5,5 @@ from .serializers import EventSerializer
 
 # REST API Views
 class EventViewSet(viewsets.ModelViewSet):
-    queryset = Prompt.objects.all()
+    queryset = Event.objects.all()
     serializer_class = EventSerializer

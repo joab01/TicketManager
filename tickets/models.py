@@ -42,3 +42,42 @@ class Event(models.Model):
     def __str__(self):
         return self.name
     
+    
+class Ticket(models.Model):
+    event = models.ForeignKey(
+        Event, 
+        on_delete=models.CASCADE, 
+        related_name='tickets'
+    )
+
+    # Type of ticket
+    TICKET_TYPES = [
+        ('REG', 'Regular'),
+        ('VIP', 'VIP'),
+        ('VVIP', 'VVIP'),
+    ]
+    ticket_type = models.CharField(
+        max_length=4, 
+        choices=TICKET_TYPES
+    )
+
+    # Price of the ticket
+    price = models.DecimalField(
+        max_digits=10, 
+        decimal_places=2
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True
+    )
+    
+    max_quantity = models.PositiveIntegerField(
+        null=True, 
+        blank=True, 
+        help_text="Leave blank for unlimited tickets"
+    )
+
+
+    def __str__(self):
+        return f"{self.ticket_type} - {self.event.name}"
+    
