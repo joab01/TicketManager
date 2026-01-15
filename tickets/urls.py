@@ -5,6 +5,7 @@ from .views import *
 router = routers.DefaultRouter()
 router.register(r'events', EventViewSet)
 router.register(r'tickets', TicketViewSet)
+router.register(r'bought_tickets', BoughtTicketViewSet)
 
 urlpatterns = [
     path('api/', include(router.urls))
